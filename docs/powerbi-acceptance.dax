@@ -1,5 +1,5 @@
--- Acceptance query for the reviewed 2026-11-12 through 2026-11-14 snapshot.
--- Expected: 53, 3, 27, 26, 0, 15, 6, TRUE.
+-- Acceptance query for the reviewed 2026-11-05 through 2026-11-14 snapshot.
+-- Expected: 173, 10, 27, 26, 0, 38, 6, TRUE.
 EVALUATE
 ROW(
     "Total", [Notices],

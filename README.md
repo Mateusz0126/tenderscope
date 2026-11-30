@@ -40,7 +40,7 @@ The implementation uses Python, HTTPX, Polars, DuckDB and the Azure SDK. The dat
 
 - The [11 November batch](https://github.com/Mateusz0126/tenderscope/actions/runs/43640055844) produced 16 notices and a Gold report in Azure.
 - The [14 November batch](https://github.com/Mateusz0126/tenderscope/actions/runs/43833398567) returned zero notices and verified empty-day reporting, publication reservation and watermark advancement.
-- The history builder combined the selected 12–14 November batches into **53 notices**: 27, 26 and zero per day. This was a local build from existing Azure outputs. The selection is recorded in [the example catalog](catalogs/dev-history.json).
+- The history builder combined four verified Azure batches into **173 notices across 10 covered days (5–14 November 2026)**. The selection is recorded in [the example catalog](catalogs/dev-history.json).
 
 These are bounded examples, not continuous or complete coverage of the procurement market.
 
@@ -73,8 +73,8 @@ Follow [the history walkthrough](docs/history.md) to download only the catalog-s
 ```powershell
 uv run python -m tenderscope.history `
   --catalog catalogs/dev-history.json `
-  --source-root data/history-inputs/nov12-14 `
-  --output data/history/nov12-14
+  --source-root data/history-inputs/nov05-14 `
+  --output data/history/nov05-14
 ```
 
 The build rejects gaps, overlaps, partial batches and repeated notice IDs across accepted windows. Corrections replace an entire earlier window through an explicit catalog entry. Historical outputs include source run IDs and a complete calendar, so a day with no notices is distinguishable from missing coverage.
