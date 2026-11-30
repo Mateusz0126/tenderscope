@@ -9,7 +9,7 @@ From the repository root, after building a snapshot as described in [history.md]
 
 ```powershell
 uv run python scripts/prepare_powerbi.py `
-  --snapshot data/history/verified-nov12-14 `
+  --snapshot data/history/nov05-14 `
   --output data/powerbi/starter
 ```
 
@@ -60,20 +60,21 @@ are independent; this version does not implement drillthrough or synced slicers.
 
 ## Acceptance check
 
-For the initial reviewed snapshot (12–14 November 2026):
+For the current reviewed snapshot (5–14 November 2026):
 
-1. Refresh loads 53 notices and 3 covered days.
-2. Daily counts are 27, 26 and 0; average is 17.67.
+1. Refresh loads 173 notices and 10 covered days.
+2. Daily counts are 27, 20, 0, 0, 26, 31, 16, 27, 26 and 0; average is 17.30.
 3. Selecting 14 November shows 0 notices, 1 covered day and average 0.
 4. Selecting a CPV counts distinct notice IDs; clearing it restores the total.
 5. The details page shows source run IDs so a row can be traced back to Silver.
 
 Verified in Power BI Desktop on 16 November 2026: import completed, the overview
 returned 53 notices / 3 days / 17.67, category selection changed the measures, and
-the details page displayed the imported notice rows. The [acceptance DAX query](powerbi-acceptance.dax)
-returned `53, 3, 27, 26, 0, 15, 6, TRUE`, matching independent Parquet counts.
-Paste it into Desktop's DAX query view to repeat the check on the initial snapshot.
-Its expected values must be revised when the snapshot date range changes.
+the details page displayed the imported notice rows. The
+[acceptance DAX query](powerbi-acceptance.dax) uses the expanded snapshot and has
+expected values `173, 10, 27, 26, 0, 38, 6, TRUE` from the verified Parquet
+tables. Paste it into Desktop's DAX query view after refreshing to check the new
+snapshot.
 
 Automated Python checks cover preparation safeguards. They do not execute DAX
 or validate the Desktop rendering; those require opening and refreshing the project.

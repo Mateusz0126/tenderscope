@@ -21,7 +21,7 @@ After merging this workflow change, use **Actions → Run ETL dev → Run workfl
 - until: `2026-11-11`;
 - max_pages: `10`.
 
-Review the dates and mode before approving `dev`. The first pilot failed during ingestion; see the investigation below before retrying. The application already supports the required arguments; this workflow change alone does not require a new application deployment if the currently deployed image includes the publication/report fixes from PR #17.
+Review the dates and mode before approving `dev`. The first attempt exposed an ingestion issue. The retry succeeded after the pagination fix was deployed.
 
 The workflow executes the currently deployed image by digest. No new image is built for a backfill. The summary records mode, dates, image, page limit, storage prefix and state policy.
 
@@ -64,6 +64,8 @@ existing completion and quality checks still apply. Existing resumable checkpoin
 retain their original query. Do not change a checkpoint's query or token to switch
 ordering; start a new run instead.
 
-The fix must be deployed through the protected dev workflow before retrying the
-same bounded pilot. Increasing the page limit would not repair this failure.
-The catalog remains unchanged until a new Azure run succeeds and is reviewed.
+The [retry on 30 November](https://github.com/Mateusz0126/tenderscope/actions/runs/43955898224)
+succeeded after the fix was deployed. The reviewed batch added 120 notices and
+seven covered days. The incremental watermark ETag matched the value recorded
+before the pilot. The [history catalog](../catalogs/dev-history.json) now includes
+the batch, bringing coverage to 173 notices over 5–14 November.

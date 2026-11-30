@@ -33,12 +33,12 @@ Run from the repository root. Authenticate with an identity that can read the se
 uv run python -m tenderscope.history_download `
   --catalog catalogs/dev-history.json `
   --storage-account sttenderscope123123 `
-  --destination data/history-inputs/nov12-14
+  --destination data/history-inputs/nov05-14
 
 uv run python -m tenderscope.history `
   --catalog catalogs/dev-history.json `
-  --source-root data/history-inputs/nov12-14 `
-  --output data/history/nov12-14
+  --source-root data/history-inputs/nov05-14 `
+  --output data/history/nov05-14
 ```
 
 Both destinations must be new directories. An interrupted download is retried into a new directory. To rebuild from the same downloaded inputs, keep `--source-root` and choose another `--output`.

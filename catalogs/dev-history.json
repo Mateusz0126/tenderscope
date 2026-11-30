@@ -1,9 +1,16 @@
 {
   "schema_version": 1,
   "stream": "ted-poland-it",
-  "since": "2026-11-12",
+  "since": "2026-11-05",
   "until": "2026-11-14",
   "runs": [
+    {
+      "run_id": "ted_20261130T163434434499Z",
+      "prefix": "backfills/2026-11-05_2026-11-11",
+      "since": "2026-11-05",
+      "until": "2026-11-11",
+      "reason": "Successful supervised backfill 43955898224 after switching TED pagination to publication-number ordering."
+    },
     {
       "run_id": "ted_20261115T202019663752Z",
       "since": "2026-11-12",
