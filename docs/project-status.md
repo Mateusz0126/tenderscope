@@ -4,7 +4,7 @@ Last verified: **2026-11-30**
 
 ## Current scope
 
-TenderScope processes bounded TED date windows in Azure dev. The workflow uses retries and resumable ingestion, blocking quality checks, three analytical layers, and approval-gated OIDC with scoped identities. Operators choose which window to run. Proactive monitoring, retention policies, and automatic historical reconciliation remain open.
+TenderScope processes bounded TED date windows in Azure dev. The workflow uses retries and resumable ingestion, blocking quality checks, three analytical layers, and approval-gated OIDC with scoped identities. Operators choose which window to run. Azure-side monitoring, retention policies, and automatic historical reconciliation remain open.
 
 ## What works now
 
@@ -39,7 +39,7 @@ TenderScope processes bounded TED date windows in Azure dev. The workflow uses r
 
 | Priority | Gap | Why it matters | Sensible next step |
 | --- | --- | --- | --- |
-| P1 | No proactive operational alert | A failed manual run is visible in GitHub but does not notify an operator outside GitHub | Add a low-cost failure notification and Azure alert |
+| P2 | Alert delivery needs a live check | The GitHub issue workflow is configured for failures and timeouts | Verify issue assignment and inbox delivery on the next real failure |
 | P2 | No automatic historical reconciliation | The watermark does not revisit corrected historical data | Use the reviewed history catalog; add source reconciliation only when needed |
 | P2 | No storage lifecycle policy | Old raw pages and reports accumulate indefinitely | Add reviewed retention tiers for dev data |
 | P2 | Historical extraction remains manual | Backfill mode prepares bounded batches, but no catch-up loop or schedule exists | Extend the verified pilot only when more coverage is needed |
@@ -62,7 +62,7 @@ The reviewed set contains 173 notices over 5–14 November. Power BI Desktop and
 
 The publication protocol now rejects reuse of completed or reserved run IDs, including legacy successes. Regression tests cover a failed second publication and actual SDK conditional headers. Report metadata separates completeness from quality and preserves empty requested windows. Source compatibility and exact Silver schema checks are enforced; see [data contracts](data-contracts.md).
 
-The ETL workflow offers a bounded page limit and an always-run diagnostic summary. The [14 November empty-day run](https://github.com/Mateusz0126/tenderscope/actions/runs/43833398567) verified the new reservation, report metadata and watermark update in Azure. Proactive alerts and automated retention remain open.
+The ETL workflow offers a bounded page limit and an always-run diagnostic summary. The [14 November empty-day run](https://github.com/Mateusz0126/tenderscope/actions/runs/43833398567) verified the new reservation, report metadata and watermark update in Azure. The [GitHub failure alert](deployment.md#github-failure-alert) tracks failed attempts. Automated retention remains open.
 
 On 16 November the historical builder combined existing batches for 12–14 November into 53 notices with source run IDs. This was a local build from Azure inputs, not a deployed historical service. See [history](history.md).
 
