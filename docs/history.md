@@ -2,7 +2,7 @@
 
 A successful ETL run is not automatically the version that should appear in a historical report. Two successful runs can cover the same dates. Adding both would double-count notices; selecting the newest timestamp would hide a business decision inside file ordering.
 
-TenderScope uses a small JSON catalog reviewed with the code. It names the accepted runs and their date windows. `catalogs/dev-history.json` starts with the verified batches for 12–14 November 2026. It is a three-day example, not a complete history of Polish procurement.
+TenderScope uses a small JSON catalog reviewed with the code. It names the accepted runs and their date windows. `catalogs/dev-history.json` selects four verified batches covering 5–14 November 2026. Its scope is the TenderScope TED query and those ten dates.
 
 ## Selection rules
 
@@ -82,8 +82,8 @@ Before merging a catalog change, compare added/removed IDs and changed fields wi
 
 ## Verification and limits
 
-On 16 November 2026 the local builder read three existing Azure batches and produced 53 distinct publication IDs: 27 on 12 November, 26 on 13 November and zero on 14 November. All three batches passed the quality gate again. No cloud ETL or infrastructure changes were needed.
+On 30 November 2026 the builder read four Azure batches and produced 173 distinct publication IDs across ten covered dates. The backfill contributed 120 notices, and all four batches passed validation.
 
 Tests exercise explicit replacements, deletion through empty replacements, date gaps, overlaps, repeated IDs, partial runs, wrong queries, schema drift, provenance, input mutation and incomplete output writes.
 
-This is a current accepted view with retained batch provenance, not SCD Type 2 or a complete record of upstream changes. It does not discover late arrivals automatically, infer procurement-procedure identity, resolve buyer organizations or publish a BI service. It builds in memory and is intended for bounded portfolio data. Power BI can be added on top of these tables after choosing the reporting model.
+This is a current accepted view with retained batch provenance, not SCD Type 2 or a complete record of upstream changes. It does not discover late arrivals automatically, infer procurement-procedure identity, resolve buyer organizations or publish a BI service. It builds in memory and is intended for bounded portfolio data. The [Power BI project](powerbi.md) imports the historical Parquet tables.
