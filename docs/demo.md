@@ -1,27 +1,36 @@
-# Demonstration checklist
+# Five-minute TenderScope demo
 
-Use existing successful runs; a live ETL is optional. Keep credentials and environment secrets off screen.
+Use the reviewed 5–14 November 2026 data. Prepare the local report using
+[the Power BI guide](powerbi.md). The demo can run from a saved snapshot.
 
-## Explain the data
+1. **Scope.** TenderScope queries TED for notices with Polish buyers and IT-related
+   CPV codes (`72*`). The unit of analysis is one publication ID.
+2. **Data flow.** Show [the diagram](architecture.md), then follow one run ID
+   across raw TED pages, the three Silver tables, and a Gold summary. The
+   completion marker helps consumers distinguish published batches from partial ones.
+3. **Failure and recovery.** TED reported 120 matches but returned 97 when pages
+   were ordered by date. The quality guard stopped publication. Sorting by
+   publication number recovered all 120 in the supervised retry. The backfill
+   left the incremental watermark at 14 November. See [the pilot investigation](backfill.md).
+4. **Power BI.** Open the overview and show 173 notices over ten covered days.
+   Select a CPV and explain why a notice with multiple codes counts once in the
+   overall total. Show 14 November as a verified zero and open the details page
+   to trace a publication to its source run.
+5. **Delivery.** Show a successful CI run and the approved Azure deployment.
+   Explain that GitHub uses OIDC, with separate identities for deployment,
+   starting the job and running it. The date window is chosen manually.
 
-TED publishes procurement notices. TenderScope currently selects Polish buyers and IT-related CPV codes. A publication is not necessarily a distinct procurement procedure, and buyer names are not verified organization identities.
+The sample illustrates the pipeline and date coverage. Ten days is too short
+for market trend claims, and buyer counts are based on names from the source.
 
-## Follow one batch
+## Keep the demo reproducible
 
-Show the original query and page count in Bronze, the three Silver tables and the quality gate. Then show the shared run ID in the publication marker and Gold report. Explain how partial extraction differs from a complete empty day.
+Before retiring Azure, save the reviewed Bronze and Silver inputs from
+[the history walkthrough](history.md), the built history folder including
+`_SUCCESS.json` and `catalog.json`, and the Git commit or tag for the demo.
+Keep the archive outside the working checkout and try restoring it once.
 
-## Show one failure case
-
-Use the failed-publication test: a run ID is reserved before upload, so retrying it cannot alter previously published data. Another test shows that the watermark advances only after publication. Explain why a retry uses a new run ID.
-
-## Show delivery
-
-Open a successful CI run and a deployment. CI checks Python, tests, Docker and Bicep. Deployment and ETL are separate manual workflows with protected `dev` approval and separate Azure identities. A successful state-enforced ETL advances the watermark automatically; there is no scheduler.
-
-## Show history
-
-Open `catalogs/dev-history.json`, then the daily summary from [the history walkthrough](history.md). It contains 27, 26 and zero notices for 12–14 November. Point to the source run IDs. Explain why scanning every successful run would double-count retries and why a correction replaces an entire reviewed window.
-
-## Explain the remaining work
-
-Historical selection is manual. Automated detection of source corrections, proactive alerts, retention policies and the Power BI model are not implemented. The project has working cloud execution and a local historical builder; it has not been benchmarked as a large-scale production service.
+To restore, extract the inputs, use the matching catalog, and run the history
+builder with a new output directory. If the built snapshot is already archived,
+point `scripts/prepare_powerbi.py --snapshot` at the extracted snapshot and use
+a new `--output` folder. Open the generated PBIP in Desktop and select **Refresh**.

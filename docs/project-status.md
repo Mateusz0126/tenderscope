@@ -1,6 +1,6 @@
 # Project status and maturity
 
-Last verified: **2026-11-16**
+Last verified: **2026-11-30**
 
 ## Current scope
 
@@ -42,7 +42,7 @@ TenderScope processes bounded TED date windows in Azure dev. The workflow uses r
 | P1 | No proactive operational alert | A failed manual run is visible in GitHub but does not notify an operator outside GitHub | Add a low-cost failure notification and Azure alert |
 | P2 | No automatic historical reconciliation | The watermark does not revisit corrected historical data | Use the reviewed history catalog; add source reconciliation only when needed |
 | P2 | No storage lifecycle policy | Old raw pages and reports accumulate indefinitely | Add reviewed retention tiers for dev data |
-| P2 | Historical extraction remains manual | Backfill mode prepares bounded batches, but no catch-up loop or schedule exists | Verify the first supervised backfill before extending the date range |
+| P2 | Historical extraction remains manual | Backfill mode prepares bounded batches, but no catch-up loop or schedule exists | Extend the verified pilot only when more coverage is needed |
 | P2 | Report is not hosted | The HTML artifact must be downloaded or opened from storage | Keep it static or publish to a deliberately chosen low-cost host |
 | P3 | No production SLO or disaster-recovery plan | Acceptable for a portfolio dev environment, not for a business service | Define freshness, recovery and ownership requirements first |
 
@@ -54,9 +54,9 @@ TenderScope processes bounded TED date windows in Azure dev. The workflow uses r
 - Automatic infrastructure deployment without a reviewed `what-if`.
 - A schedule that can create cost without an explicit owner decision.
 
-## Next milestone
+## Portfolio handoff
 
-The Power BI starter defines a local import model, distinct-notice measures and two report pages; see [setup and acceptance checks](powerbi.md). Extend the reviewed history through a supervised backfill before interpreting trends. Proactive failure notifications and retention remain operational follow-ups.
+The reviewed set contains 173 notices over 5–14 November. Power BI Desktop and DAX were verified on the initial three-day set. For the expanded set, the snapshot and project preparation were verified locally. The [Power BI acceptance check](powerbi.md) records the expected results for a Desktop refresh.
 
 ## Reliability hardening
 
@@ -66,4 +66,4 @@ The ETL workflow offers a bounded page limit and an always-run diagnostic summar
 
 On 16 November the historical builder combined existing batches for 12–14 November into 53 notices with source run IDs. This was a local build from Azure inputs, not a deployed historical service. See [history](history.md).
 
-The manual workflow now offers a separate backfill mode. It has workflow/CLI tests but has not yet been verified through an Azure backfill execution. See [the pilot plan](backfill.md).
+The [supervised retry](https://github.com/Mateusz0126/tenderscope/actions/runs/43955898224) published 120 notices after the pagination fix. The stored watermark ETag matched the value recorded before the pilot. See [the investigation](backfill.md).

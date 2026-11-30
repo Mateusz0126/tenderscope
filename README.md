@@ -17,7 +17,7 @@ TED API -> Bronze JSON -> Silver Parquet -> quality checks -> run-level Gold
                                         |
                        historical tables + aggregated Gold
                                         |
-                              future Power BI model
+                              local Power BI Desktop report
 ```
 
 Transformation and validation happen locally inside the job before publication. ADLS stores the results. The watermark advances only after successful publication. The history builder reads selected outputs; it never changes that watermark.
@@ -43,6 +43,12 @@ The implementation uses Python, HTTPX, Polars, DuckDB and the Azure SDK. The dat
 - The history builder combined four verified Azure batches into **173 notices across 10 covered days (5–14 November 2026)**. The selection is recorded in [the example catalog](catalogs/dev-history.json).
 
 These are bounded examples, not continuous or complete coverage of the procurement market.
+
+## Returning to the project
+
+- **Understand it:** follow [the architecture](docs/architecture.md) and [module map](docs/codebase.md).
+- **Show it:** use [the five-minute demo](docs/demo.md) and [Power BI setup](docs/powerbi.md). The reviewed demo covers 5–14 November 2026.
+- **Operate it:** use [deployment](docs/deployment.md), [state and recovery](docs/state-and-recovery.md) and [cost controls](infra/README.md).
 
 ## Run locally
 
@@ -107,4 +113,4 @@ CI also builds the Docker image and compiles Bicep. Tests use local fixtures and
 - [Current status and remaining work](docs/project-status.md)
 - [Demonstration checklist](docs/demo.md)
 
-A local Power BI starter is included; see the setup and acceptance checks above. Automatic detection of historical corrections, proactive failure alerts and storage lifecycle policies remain open. Execution stays manual. The project is independent of TED and the European Commission.
+Execution stays manual. The [status page](docs/project-status.md) records the last verification and scope limits. The project is independent of TED and the European Commission.

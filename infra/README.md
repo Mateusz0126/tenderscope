@@ -73,7 +73,7 @@ Replace `what-if` with `create` only after reviewing the preview. Azure budgets 
 
 ## Cost posture
 
-- ETL executions remain manual and bounded to two TED pages by the current container command.
+- ETL executions are manual. The GitHub workflow accepts a reviewed limit of 1–100 pages and a window of up to seven completed UTC days. Its default page limit is two.
 - Log Analytics retains data for 30 days.
 - ACR uses the Basic tier and storage uses Standard LRS.
 - No paid analytics database, scheduler or dashboard resource is provisioned.
