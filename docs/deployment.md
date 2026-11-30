@@ -91,8 +91,25 @@ For a new environment, deploy the reviewed Bicep configuration with the `control
 
 `Run ETL dev` accepts `max_pages` from 1 through 100 (default 2, up to 50 notices per page). Increase it deliberately for larger windows. Reaching the limit while more data exists still fails publication and leaves the watermark unchanged. The seven-day and execution-time limits remain in place.
 
-The final workflow summary reports the requested dates, page limit, image digest, Azure execution, observed status and failed workflow stages, including failures before ETL starts. A polling timeout does not cancel Azure execution. Check the execution logs and watermark before retrying. The summary is diagnostic output, not proactive notification; no new alert resources are provisioned.
+The final workflow summary reports the requested dates, page limit, image digest, Azure execution, observed status and failed workflow stages, including failures before ETL starts. A polling timeout does not cancel Azure execution. Check the execution logs and watermark before retrying.
 
 Publication IDs are single-use. After a cloud upload failure, retry the same date window as a new run. Existing reports keep their old format until a new batch is generated with the updated image.
 
 For earlier dates, use the supervised [backfill procedure](backfill.md). The same environment approval, page/date bounds and fixed execution limits apply.
+
+## GitHub failure alert
+
+When a manual `Run ETL dev` run from `main` finishes with a failure or times out,
+GitHub Actions opens an issue with a link to the exact attempt and recovery steps.
+A rerun of the alert for the same attempt reuses the existing issue. A failed new
+ETL attempt gets its own issue. Successes and cancellations do not open issues.
+
+The issue is assigned to the repository owner by default. Set the repository
+Actions variable `ETL_ALERT_ASSIGNEE` to a repository collaborator if someone else
+should handle it. GitHub notification preferences control inbox and email delivery.
+Keep logs and credentials out of the issue. The alert uses the built-in token
+with issue write access and has no Azure access.
+
+After merging the alert workflow into `main`, verify it on the next real failure.
+Check the issue, assignment and your notification inbox. If the issue is missing,
+open **Actions → Alert on ETL failure** and inspect its job log.
