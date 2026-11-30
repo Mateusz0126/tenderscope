@@ -6,6 +6,12 @@ TenderScope collects public procurement notices from the [TED Search API](https:
 
 The batch pipeline runs in Azure. Deployment and ETL are manual and require approval. A separate local history builder combines explicitly selected batches without counting retries twice.
 
+## Power BI preview
+
+The report shows **173 notices across 10 covered days** from 5 to 14 November 2026. It includes daily counts, CPV filters and a notice details page. See the [Power BI guide](docs/powerbi.md) to reproduce the demo.
+
+![TenderScope Power BI overview with notice counts, daily activity and CPV breakdown](docs/images/tenderscope-powerbi.png)
+
 ## Data flow
 
 ```text
